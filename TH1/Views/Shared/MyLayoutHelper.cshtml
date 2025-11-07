@@ -1,0 +1,105 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Student Management</title>
+
+    <!-- Bootstrap CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+
+    <style>
+        /* MENU TRÁI */
+        .left-menu {
+            background-color: #f8f9fa;
+            padding: 20px 10px;
+            border-right: 1px solid #dee2e6;
+            height: 100vh;
+        }
+
+        /* Tiêu đề "Quản lý" */
+        .menu-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            padding-left: 10px;
+            color: #212529 !important; /* chữ tối */
+            background: transparent !important; /* loại bỏ nền đen */
+            border: none;
+            box-shadow: none;
+        }
+
+        /* Các liên kết trong menu */
+        .nav-item a {
+            display: block;
+            padding: 10px 15px;
+            color: #212529;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease-in-out;
+        }
+
+            .nav-item a:hover,
+            .nav-item a.active {
+                background-color: #0d6efd;
+                color: #fff;
+            }
+
+        /* NỘI DUNG CHÍNH */
+        .main-content {
+            background-color: #fff;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        .navbar-dark .navbar-nav .nav-link {
+            color: #f8f9fa !important; /* chữ sáng */
+        }
+
+            .navbar-dark .navbar-nav .nav-link:hover,
+            .navbar-dark .navbar-nav .nav-link.active {
+                color: #0d6efd !important; /* xanh khi hover hoặc active */
+            }
+
+        .navbar-brand {
+            color: #f8f9fa !important;
+        }
+    </style>
+
+
+    @RenderSection("styles", required: false)
+</head>
+
+<body>
+    <!-- THANH TRÊN -->
+    @await Html.PartialAsync("TopNav")
+
+    <div class="container-fluid mt-3">
+        <div class="row g-0">
+
+            <!-- CỘT TRÁI -->
+            <div class="col-3 p-0">
+                <div class="left-menu">
+                    @await Component.InvokeAsync("Render")
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI -->
+            <div class="col-9 p-0">
+                <div class="main-content">
+                    @RenderBody()
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

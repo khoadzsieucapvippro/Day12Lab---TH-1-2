@@ -1,0 +1,10 @@
+﻿@model IEnumerable<TH1.Models.MenuItem>
+
+<ul class="nav flex-column">
+    @foreach (var item in Model)
+    {
+        <li class="nav-item">
+            <a class="nav-link" href="@item.Link">@item.Name</a>
+        </li>
+    }
+</ul>
