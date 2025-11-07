@@ -1,8 +1,12 @@
 ﻿@model IEnumerable<Student>
+<<<<<<< HEAD
 @{
 	Layout = "~/Views/Shared/MyLayoutHelper.cshtml";
 }
 <a href="/Admin/Student/Add" class="btn btn-primary">Create Student</a>
+=======
+<a asp-controller="Student" asp-action="Add" class="btn btn-primary">Create Student</a>
+>>>>>>> fa91203d10e7fd8a292ade751dd1b0a68071898c
 <table class="table table-striped">
 	<thead>
 		<tr>
@@ -50,6 +54,7 @@
 			</tr>
 		}
 	</tbody>
+<<<<<<< HEAD
 </table>
 @section Scripts {
 	<script>
@@ -59,3 +64,6 @@
 		}
 	</script>
 }
+=======
+</table>
+>>>>>>> fa91203d10e7fd8a292ade751dd1b0a68071898c
